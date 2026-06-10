@@ -31,6 +31,8 @@ import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import MyApplications from "./pages/MyApplications.jsx";
 import ReceivedApplications from "./pages/ReceivedApplications.jsx";
+import DashboardLayout from "./components/layout/DashboardLayout.jsx";
+import RequireAuth from "./components/layout/RequireAuth.jsx";
 
 export default function App() {
   return (
@@ -43,10 +45,14 @@ export default function App() {
         <Route path="*" element={<Navigate to="/login" replace />} />
 
         {/* ── Ajoutez vos routes protégées ici ── */}
+        <Route element={<RequireAuth />}>
+        <Route element={<DashboardLayout />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/my-applications" element={<MyApplications />} />
         <Route path="/received-applications" element={<ReceivedApplications />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Route>
+        </Route>
       </Routes>
     </AuthProvider>
   );
