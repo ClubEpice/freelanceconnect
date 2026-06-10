@@ -40,7 +40,10 @@ export default function App() {
         <Route path="*" element={<Navigate to="/login" replace />} />
 
         {/* ── Ajoutez vos routes protégées ici ── */}
-
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/my-applications" element={<MyApplications />} />
+        <Route path="/received-applications" element={<ReceivedApplications />} />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </AuthProvider>
   );
