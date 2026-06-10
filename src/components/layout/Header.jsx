@@ -25,9 +25,6 @@ export function Header() {
       <h1 className="header-titre">{titre}</h1>
       <div className="header-user" aria-label="Utilisateur connecté">
         <span className="header-user-name">{user?.displayName || ""}</span>
-        <div className="header-user-avatar" aria-hidden="true">
-          {initiale}
-        </div>
         <span className="header-user-badge">
           {user?.role === "entreprise" ? "Entreprise" : "Freelance"}
         </span>

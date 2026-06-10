@@ -17,6 +17,7 @@ Fichier fourni à titre de base. Peut être modifié librement  */
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-gray-600);
+  padding-right: 10px;
 }
 
 .header-user-badge {
