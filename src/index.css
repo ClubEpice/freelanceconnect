@@ -1,5 +1,20 @@
-/* index.css – FreelanceConnect – EC02 – 
+/* index.css – FreelanceConnect – EC02 –
 Fichier fourni à titre de base. Peut être modifié librement. */
+
+/* ── Alias de variables ──
+   theme.css définit --spacing-xs/sm/md/lg/xl/2xl, mais ce fichier utilisait
+   une échelle numérique (--spacing-1, -2, …) ainsi que --font-size-xs et
+   --container-max-width, non définis. On les mappe ici sans modifier theme.css. */
+:root {
+  --spacing-1: var(--spacing-xs);
+  --spacing-2: var(--spacing-sm);
+  --spacing-4: var(--spacing-md);
+  --spacing-6: var(--spacing-lg);
+  --spacing-8: var(--spacing-xl);
+  --spacing-16: var(--spacing-2xl);
+  --font-size-xs: 0.75rem;
+  --container-max-width: 1100px;
+}
 
 /* ── Layout principal ── */
 .app-layout {

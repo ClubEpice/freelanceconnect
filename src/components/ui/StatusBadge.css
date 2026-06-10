@@ -1,0 +1,28 @@
+/* components/ui/StatusBadge.css – FreelanceConnect – EC02 */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.status-badge--pending {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: var(--color-status-pending);
+}
+
+.status-badge--accepted {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--color-status-accepted);
+}
+
+.status-badge--rejected {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: var(--color-status-rejected);
+}

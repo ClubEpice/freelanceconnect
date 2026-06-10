@@ -4,7 +4,6 @@
 // regroupées par offre. Rendue dans DashboardLayout via <Outlet />.
 
 import { useOffers } from "../hooks/useOffers.js";
-import { ApplicationItem } from "../components/ApplicationItem.jsx";
 import "./ReceivedApplications.css";
 
 export default function ReceivedApplications() {
