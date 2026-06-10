@@ -25,35 +25,30 @@
 // AuthProvider hors de ce fichier.
 // ─────────────────────────────────────────────
 
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
-import Login from "./pages/Login.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import MyApplications from "./pages/MyApplications.jsx";
 import ReceivedApplications from "./pages/ReceivedApplications.jsx";
-import DashboardLayout from "./components/layout/DashboardLayout.jsx";
-import RequireAuth from "./components/layout/RequireAuth.jsx";
+import Login from "./pages/Login.jsx";
+import { RequireAuth } from "./components/layout/RequireAuth.jsx";
+import { DashboardLayout } from "./components/layout/DashboardLayout.jsx" 
 
 export default function App() {
-  return (
-    <AuthProvider>
-      <Routes>
-        {/* Page de connexion — publique */}
-        <Route path="/login" element={<Login />} />
-
-        {/* Redirection par défaut vers /login */}
-        <Route path="*" element={<Navigate to="/login" replace />} />
-
-        {/* ── Ajoutez vos routes protégées ici ── */}
-        <Route element={<RequireAuth />}>
-        <Route element={<DashboardLayout />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/my-applications" element={<MyApplications />} />
-        <Route path="/received-applications" element={<ReceivedApplications />} />
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
-        </Route>
-        </Route>
-      </Routes>
-    </AuthProvider>
-  );
+return (
+<AuthProvider>
+<Routes>
+{/* Route publique */}
+<Route path="/login" element={<Login />} />
+{/* Routes protégées */}
+<Route element={<RequireAuth><DashboardLayout /></RequireAuth>}>
+<Route path="/dashboard" element={<Dashboard />} />
+<Route path="/my-applications" element={<MyApplications />} />
+<Route path="/received-applications" element={<ReceivedApplications />} />
+<Route path="/*" element={<Navigate to="/dashboard" replace />} />
+</Route>
+</Routes>
+</AuthProvider>
+);
 }
+

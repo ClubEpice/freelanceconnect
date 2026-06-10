@@ -141,3 +141,5 @@ export const users = [
     displayName: "Agence Lumière",
   },
 ];
+
+export default { freelancers, companies, missions, applications, users };

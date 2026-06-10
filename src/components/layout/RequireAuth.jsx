@@ -8,7 +8,7 @@ quand aucun utilisateur n'est connecté, et de rediriger vers /login.
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 
-export default function RequireAuth({ children }) {
+export function RequireAuth({ children }) {
   const { user } = useAuth();
 
   if (!user) {
@@ -17,3 +17,6 @@ export default function RequireAuth({ children }) {
 
   return children;
 }
+
+
+export default RequireAuth;
