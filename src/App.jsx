@@ -1,122 +1,47 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+// App.jsx – FreelanceConnect – EC02
+// Fichier fourni comme point de départ. À compléter.
+//
+// ─────────────────────────────────────────────
+// VOTRE TRAVAIL COMMENCE ICI
+// ─────────────────────────────────────────────
+//
+// Ce fichier contient le routing minimal pour que le projet démarre
+// et affiche la page de connexion (Login.jsx).
+//
+// Structure cible à atteindre :
+//
+//   /login                       → Login (fourni)
+//   /*  (RequireAuth)
+//     DashboardLayout
+//       /dashboard               → DashboardFreelance ou DashboardEntreprise
+//       /my-applications         → MyApplications  (profil freelance)
+//       /received-applications   → ReceivedApplications  (profil entreprise)
+//       /*                       → redirection vers /dashboard
+//
+// ─────────────────────────────────────────────
+// IMPORTANT : AuthProvider dépend de useNavigate.
+// Il doit être placé à l'intérieur de <BrowserRouter> (dans main.jsx),
+// pas en dehors. La structure actuelle est correcte, ne pas déplacer
+// AuthProvider hors de ce fichier.
+// ─────────────────────────────────────────────
 
-function App() {
-  const [count, setCount] = useState(0)
+import { Navigate, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "./context/AuthContext.jsx";
+import Login from "../EC02-freelanceConnect-IF-main/src/pages/Login.jsx";
 
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <AuthProvider>
+      <Routes>
+        {/* Page de connexion — publique */}
+        <Route path="/login" element={<Login />} />
 
-      <div className="ticks"></div>
+        {/* Redirection par défaut vers /login */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {/* ── Ajoutez vos routes protégées ici ── */}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      </Routes>
+    </AuthProvider>
+  );
 }
-
-export default App

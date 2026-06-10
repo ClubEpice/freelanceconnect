@@ -1,0 +1,40 @@
+/* Header.css – FreelanceConnect – EC02 – 
+Fichier fourni à titre de base. Peut être modifié librement  */
+
+.header-titre {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-black);
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.header-user-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-600);
+}
+
+.header-user-badge {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  padding: 2px var(--spacing-2);
+  border-radius: var(--border-radius-full);
+  text-transform: capitalize;
+}
+
+@media (max-width: 747px) {
+  .header-titre {
+    font-size: var(--font-size-lg);
+  }
+
+  .header-user-name {
+    display: none;
+  }
+}
