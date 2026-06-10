@@ -6,24 +6,26 @@ Ce starter fournit la base technique du projet FreelanceConnect : mise en page, 
 
 ## Structure des fichiers fournis
 
-| Fichier               | Emplacement cible                           | Modifier ?      |
-| --------------------- | ------------------------------------------- | --------------- |
-| `mockData.js`         | `src/mockData.js`                           | Non             |
-| `auth.js`             | `src/auth.js`                               | Non             |
-| `theme.css`           | `src/theme.css`                             | Librement       |
-| `index.css`           | `src/index.css`                             | Librement       |
-| `AuthContext.jsx`     | `src/context/AuthContext.jsx`               | Librement       |
-| `RequireAuth.jsx`     | `src/components/layout/RequireAuth.jsx`     | Librement       |
-| `Sidebar.jsx`         | `src/components/layout/Sidebar.jsx`         | Librement       |
-| `Sidebar.css`         | `src/components/layout/Sidebar.css`         | Librement       |
-| `Header.jsx`          | `src/components/layout/Header.jsx`          | Librement       |
-| `Header.css`          | `src/components/layout/Header.css`          | Librement       |
-| `DashboardLayout.jsx` | `src/components/layout/DashboardLayout.jsx` | Librement       |
-| `Login.jsx`           | `src/pages/Login.jsx`                       | Librement       |
-| `Login.css`           | `src/pages/Login.css`                       | Librement       |
-| `App.jsx`             | `src/App.jsx`                               | **À compléter** |
-| `main.jsx`            | `src/main.jsx`                              | Non             |
-| `logo.svg`            | `src/assets/logo.svg`                       | Non             |
+
+| Fichier               | Emplacement cible                           | Modifier ? |
+| --------------------- | ------------------------------------------- | ---------- |
+| `mockData.js`         | `src/mockData.js`                           | Oui        |
+| `auth.js`             | `src/auth.js`                               | Non        |
+| `theme.css`           | `src/theme.css`                             | Oui        |
+| `index.css`           | `src/index.css`                             | Oui        |
+| `AuthContext.jsx`     | `src/context/AuthContext.jsx`               | Librement  |
+| `RequireAuth.jsx`     | `src/components/layout/RequireAuth.jsx`     | Oui        |
+| `Sidebar.jsx`         | `src/components/layout/Sidebar.jsx`         | Librement  |
+| `Sidebar.css`         | `src/components/layout/Sidebar.css`         | Librement  |
+| `Header.jsx`          | `src/components/layout/Header.jsx`          | Oui        |
+| `Header.css`          | `src/components/layout/Header.css`          | Oui        |
+| `DashboardLayout.jsx` | `src/components/layout/DashboardLayout.jsx` | Oui        |
+| `Login.jsx`           | `src/pages/Login.jsx`                       | Librement  |
+| `Login.css`           | `src/pages/Login.css`                       | Librement  |
+| `App.jsx`             | `src/App.jsx`                               | Oui        |
+| `main.jsx`            | `src/main.jsx`                              | Non        |
+| `logo.svg`            | `src/assets/logo.svg`                       | Non        |
+
 
 ### 4. Lancer le projet
 
@@ -101,11 +103,13 @@ Voici les éléments que vous devez créer pour compléter le projet.
 
 Définis dans `theme.css` et appliqués dans `index.css` :
 
+
 | Contexte | Plage       | Comportement                                          |
 | -------- | ----------- | ----------------------------------------------------- |
 | Mobile   | < 748 px    | Sidebar masquée, navigation en barre fixe bas d'écran |
 | Tablette | 748–1023 px | Sidebar réduite à des icônes                          |
 | Desktop  | ≥ 1024 px   | Sidebar complète avec labels                          |
+
 
 ---
 
@@ -173,3 +177,32 @@ Routes protégées (RequireAuth) :
 ```
 
 Voir l'annexe de l'énoncé pour la cheat sheet React Router v6 et les liens vers la documentation officielle.
+
+## Réalisations
+
+- Routing des pages :
+```
+<Route element={<RequireAuth><DashboardLayout /></RequireAuth>}>
+<Route path="/dashboard" element={<Dashboard />} />
+<Route path="/my-applications" element={<MyApplications />} />
+<Route path="/received-applications" element={<ReceivedApplications />} />
+<Route path="/*" element={<Navigate to="/dashboard" replace />} />
+</Route>
+</Routes>
+</AuthProvider>
+```
+
+- Vue freelanceur pour afficher les candidatures et leur statut (voir MyApplication.jsx)
+- Vue entreprise pour afficher les candidatures à chaque mission (voir ReceivedApplication.jsx)
+- Dashboard avec une vue différente pour le freelanceur et l'entreprise avec une stats des candidatures envoyées / reçus au total/en attente/acceptés, et les 3 dernières candidatures envoyées / reçues)
+- Hooks useApplications et useOffer (voir useApplications.js et useOffer.js)
+- Composant ApplicationItem (voir ApplicationItem.jsx et ApplicationItem.css)
+- Composants UI EmptyState (voir EmptyState.jx et EmptyState.css)
+
+Non fait ou en cours
+- Composant StatusBadge (voir StatusBadge.jsx et StatusBagde.css), en partie réalisé
+-  Implémentation dans les pages des hooks et des composants écrit en entier dans les pages, à remplacer en important les composants et hooks
+- Réalisation du responsive dans le theme.css avec @Media
+- Implémentation de la route missions pour afficher l'ensemble des missions proposées avec le nombre total/ouvertes/fermées, pour pouvoir les consulter facilement et rapidement avec un filtrage pour y postuler
+- Implémentation de la route profile pour afficher les infos publiques du freelanceur, utile pour changer son nom, son titre, ses compétences et sa disponibilité
+-  Implémentation de la route post-mission pour afficher un formulaire à l'entreprise pour qu'elle puisse proposer des missions plus facilement
