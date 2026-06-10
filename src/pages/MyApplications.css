@@ -1,0 +1,46 @@
+/* pages/MyApplications.css – FreelanceConnect – EC02 */
+
+.applications-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.applications-page__count {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.applications-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    color: var(--color-text-muted);
+  }
+  
+  .empty-state__icon {
+    color: var(--color-border);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .empty-state__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-dark);
+    margin: 0;
+  }
+  
+  .empty-state__message {
+    font-size: var(--font-size-base);
+    margin-top: var(--spacing-sm);
+  }
+  
