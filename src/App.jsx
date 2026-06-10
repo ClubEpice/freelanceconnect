@@ -27,7 +27,10 @@
 
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext.jsx";
-import Login from "../EC02-freelanceConnect-IF-main/src/pages/Login.jsx";
+import Login from "./pages/Login.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
+import MyApplications from "./pages/MyApplications.jsx";
+import ReceivedApplications from "./pages/ReceivedApplications.jsx";
 
 export default function App() {
   return (
